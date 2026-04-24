@@ -2,6 +2,8 @@
 
 RPN::RPN(){ }
 
+//on rajoute les nombres. si on tombe sur un operateur on vérifie que y a 2 nombres et si oui on applique loperation
+// et on push le resultat
 RPN::RPN(const std::string &inputStr)
 {
     std::stringstream ss(inputStr);

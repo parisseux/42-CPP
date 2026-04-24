@@ -48,6 +48,9 @@ void PmergeMe::sortWithDeque()
 //if n = 0 alors J(0) = 0
 //if n = 1 alors J(1) = 1
 //if n > 2 alors J(n) =  2*J(n-2)  + J(n - 1)
+// Sequence de JACOBSTHAL: 0 1 1 3 5 11 21 .....
+// ex len 4: 0 2 1 3
+// ex len 7: 0 2 1 4 3 6 5
 std::vector<size_t> PmergeMe::jacobsthalIndice(size_t len)
 {
     std::vector<size_t> jacob;
@@ -58,8 +61,9 @@ std::vector<size_t> PmergeMe::jacobsthalIndice(size_t len)
     
     std::vector<size_t> order;
     order.push_back(0);
-    //ici higher est dernier index du groupe et lower est premier index du groupe
+    //ici higher est dernier index du groupe et lower est premier index du groupe 
     //k = 2 car 0 déjà inserer
+    //higher = minium entre la longueur de la séquence et 
     for (size_t k = 2; k < jacob.size(); k++)
     {
         size_t higher = std::min(jacob[k], len) - 1;

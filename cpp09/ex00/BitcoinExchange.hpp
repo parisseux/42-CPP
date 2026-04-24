@@ -12,8 +12,7 @@
 class BitcoinExchange
 {
 private: 
-    std::map<std::string,double> db;
-
+    std::map<std::string,double> _db;
 public:
     BitcoinExchange();
     ~BitcoinExchange();
@@ -24,6 +23,7 @@ public:
     std::string checkDate(std::string &line);
     double checkValue(std::string &line);
     double findRate(std::string &data);
+    
     class BadInputHeaderException : public std::exception {
     public: const char *what() const throw() { return "Error: Bad input header."; }
     };

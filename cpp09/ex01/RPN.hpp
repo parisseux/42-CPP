@@ -22,7 +22,6 @@ public:
     {
         const char* what() const throw() { return "Wrong input!";}
     };
-
 };
 
 #endif

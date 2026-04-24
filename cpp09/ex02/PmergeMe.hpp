@@ -20,7 +20,6 @@ private:
     {
         if (args.size() <= 1)
             return args;
-
         bool impair = (args.size() % 2 != 0);
         int alone = -1;
         if (impair)

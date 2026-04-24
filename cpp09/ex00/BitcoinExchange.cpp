@@ -1,7 +1,8 @@
 #include "BitcoinExchange.hpp"
 
 BitcoinExchange::BitcoinExchange()
-{   std::ifstream rateFile("data.csv");
+{   
+    std::ifstream rateFile("data.csv");
     if (!rateFile.is_open())
         throw FileException();
     std::string line;
@@ -11,27 +12,24 @@ BitcoinExchange::BitcoinExchange()
         size_t sep = line.find(',');
         std::string date = line.substr(0, sep);
         double rate = atof(line.substr(sep + 1).c_str());
-        db[date] = rate;
+        _db[date] = rate;
     }
     rateFile.close();
-    // std::cout << "BitcoinExchange constructor called" << std::endl;
 }
 
 BitcoinExchange::~BitcoinExchange()
 {
-    // std::cout << "BitcoinExchange destructor called" << std::endl;
 }
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &other)
 {
-    (void)other;
-    // std::cout << "BitcoinExchange copy constructor called" << std::endl;
+    _db = other._db;
 }
 
 BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) 
 {
-    (void)other;
-    // std::cout << "BitcoinExchange copy assigment operator called" << std::endl;
+    if (this != &other)
+        _db = other._db;
     return (*this);
 }
 
@@ -105,11 +103,11 @@ double BitcoinExchange::checkValue(std::string &line)
 
 double BitcoinExchange::findRate(std::string &date)
 {
-    std::map<std::string,double>::iterator key = db.find(date);
-    if (key != db.end())
+    std::map<std::string,double>::iterator key = _db.find(date);
+    if (key != _db.end())
         return key->second;
-    key = db.lower_bound(date);
-    if (key == db.begin())
+    key = _db.lower_bound(date);
+    if (key == _db.begin())
         throw NoRateException();
     key--;
     return (key->second);
@@ -135,7 +133,6 @@ void BitcoinExchange::checkHeader(const std::string &header)
 {
     if (header.empty())
         throw EmptyFileException();
-
     size_t sep = header.find('|');
     if (sep == std::string::npos)
         throw BadInputHeaderException();
